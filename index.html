@@ -6,10 +6,11 @@ const dec=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
 const key=await crypto.subtle.importKey('raw',dec(part.replaceAll('-','+').replaceAll('_','/')+'='),'AES-GCM',false,['decrypt'])
 
 
+
 const msg=document.querySelector('p')
 msg.textContent='正在載入簡報與影片…'
 let done=0
-const files=await Promise.all(["deck51-1.bin?v=4bf369fd5121","deck51-2.bin?v=fd9133aef22e","deck51-3.bin?v=13c69ba5b35e"].map(async path=>{
+const files=await Promise.all(["deck52-1.bin?v=140a739712ef","deck52-2.bin?v=e478e09f16d5","deck52-3.bin?v=639d621c9689"].map(async path=>{
 const res=await fetch(path)
 if(!res.ok)throw Error()
 const data=await res.arrayBuffer()
